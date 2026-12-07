@@ -3118,15 +3118,7 @@ else:
     print('[diy]   LuCI: feed 或补丁文件未就绪，跳过图形开关')
 
 # ---------- 第三层 E：ZRam 压缩算法下拉 / 缺省算法与编译配置对齐 ----------
-# 0.config 里 CONFIG_ZRAM_DEF_COMP_LZORLE=y，且只选了 kmod-lib-lzo / kmod-lib-zstd，
-# 没选 kmod-lib-lz4。内核因此只暴露 lzo / lzo-rle / zstd（/sys/block/zram0/
-# comp_algorithm），但上游 luci-mod-system/system.js 把下拉写死成
-# lzo / lz4 / zstd 且 default=lzo：
-#   * lz4 在固件里根本不存在，选中后 zram.init 只会报 "not supported"；
-#   * lzo-rle（内核编译默认算法）在页面里选不到；
-#   * default=lzo 会把内核默认的 lzo-rle 覆盖掉 —— 运行时变成 [lzo]。
-# 这里直接按 seed 里实际选中的后端与 CONFIG_ZRAM_DEF_COMP_* 生成下拉，
-# 以后调整 0.config 也不用再改这段。
+
 SEED = CFG if os.path.isfile(CFG) else os.path.join(WS, 'custom', '0.config')
 seed = read(SEED) if os.path.isfile(SEED) else ''
 ORDER = ['lzo', 'lzo-rle', 'lz4', 'lz4hc', 'zstd']
