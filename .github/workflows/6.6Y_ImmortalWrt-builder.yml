@@ -75,7 +75,7 @@ jobs:
         ln -sf /workdir/openwrt $GITHUB_WORKSPACE/openwrt
 
     # --------------------------------------------------------
-    # 步骤 5：加载自定义脚本 (DIY) 和更新 Feeds
+    # 步骤 5：加载自定义脚本 (DIY) 和更新 Feeds ./scripts/feeds install -a -f -p qmodem
     # --------------------------------------------------------
     - name: Load custom feeds & Update feeds
       run: |
@@ -88,7 +88,6 @@ jobs:
         ./scripts/feeds install -a
         ./scripts/feeds update qmodem
         ./scripts/feeds install -a -p qmodem
-        ./scripts/feeds install -a -f -p qmodem
 
     # --------------------------------------------------------
     # 步骤 6：生成配置文件 (.config)
